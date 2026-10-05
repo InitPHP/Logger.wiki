@@ -199,5 +199,5 @@ out of scope to merge.
 **Not** as a public issue. Follow the steps in the org-wide
 [`SECURITY.md`](https://github.com/InitPHP/.github/blob/main/SECURITY.md)
 — either GitHub Private Vulnerability Reporting on the package repo, or
-email to [info@muhammetsafak.com.tr](mailto:info@muhammetsafak.com.tr) with
+email to [info@muhammetsafak.com](mailto:info@muhammetsafak.com) with
 `SECURITY` in the subject line.
