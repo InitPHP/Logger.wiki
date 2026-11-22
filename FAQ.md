@@ -26,7 +26,7 @@ an `InitPHP\Logger\Logger`, or vice versa.
 
 Yes. It is small, tested ([`tests/`](https://github.com/InitPHP/Logger/tree/main/tests))
 with PHPUnit, statically analysed at PHPStan level `max`, and CI-tested on
-PHP 8.0 through 8.4. The handlers are the same kind of code countless
+PHP 8.2 through 8.5. The handlers are the same kind of code countless
 applications run in production already.
 
 ### What's the licence?
@@ -35,11 +35,12 @@ applications run in production already.
 
 ## Compatibility
 
-### Can I use it on PHP 7.4?
+### Can I use it on PHP 7.4 (or 8.0 / 8.1)?
 
-No. PSR-3 v3 requires PHP 8.0+ on its own. Use 1.0.x of this package or
-another PSR-3 implementation if you are pinned to PHP 7.x — but be aware
-that PHP 7.4 has been end-of-life since November 2022.
+No. The package requires PHP 8.2 or later, and PSR-3 v3 requires PHP 8.0+ on its
+own. Use 1.0.x of this package or another PSR-3 implementation if you are pinned
+to PHP 7.x — but be aware that PHP 7.4 has been end-of-life since November 2022.
+On PHP 8.0 or 8.1, the 2.0.x releases of this package are the ones to use.
 
 ### Will it work with PSR-3 v1 / v2 in my dependencies?
 

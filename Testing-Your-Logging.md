@@ -251,6 +251,9 @@ Avoid asserting on the raw `$message` template plus the `$context` array —
 that couples your test to implementation details of how the service
 constructs the call.
 
+The package'"'"'s own [`tests/`](https://github.com/InitPHP/Logger/tree/main/tests)
+directory uses the same patterns, with more edge cases.
+
 ## Related
 
 - [Custom Handlers](Custom-Handlers) — extends the `ArrayLogger` idea to

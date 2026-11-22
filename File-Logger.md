@@ -192,5 +192,5 @@ Resulting `levels.log`:
 - [Context Interpolation](Context-Interpolation) — placeholder rules and
   `{exception}` rendering.
 - [Recipes › Daily rotation](Recipes#daily-rotation),
-  [Recipes › Two files: everything + errors-only](Recipes#two-files-everything-errors-only).
+  [Recipes › Two files: everything + errors-only](Recipes#two-files-everything--errors-only).
 - [API Reference › FileLogger](API-Reference#filelogger).

@@ -8,13 +8,14 @@ runtime dependency (`psr/log`), and adds an optional dependency on
 
 | Requirement | Version | Notes |
 | --- | --- | --- |
-| **PHP** | `>= 8.0` | Required by `psr/log` v3 and by the package's typed signatures. |
+| **PHP** | `^8.2` | Required by the package (`composer.json`). `psr/log` v3 itself needs PHP 8.0 or later. |
 | **`psr/log`** | `^3.0` | Pulled in automatically. |
 | **`ext-pdo`** | any | Only required if you use [PDOLogger](PDO-Logger). |
 | **`ext-pdo_<driver>`** | any | The driver matching your database (`pdo_mysql`, `pdo_pgsql`, `pdo_sqlite`, …). |
 
-If you are on PHP 7.x, you cannot use this version of the package; PSR-3 v3
-itself requires PHP 8.0+. There are no plans for a back-port branch.
+If you are on PHP 8.1 or older, you cannot use this version of the package. The
+2.0.0 release still supported PHP 8.0 and 8.1; PHP 8.2 became the minimum after
+that release (see the [Migration Guide](Migration-Guide)).
 
 ## Install via Composer
 
@@ -22,12 +23,8 @@ itself requires PHP 8.0+. There are no plans for a back-port branch.
 composer require initphp/logger
 ```
 
-Composer resolves and installs:
-
-```text
-- Installing psr/log (3.0.x)
-- Installing initphp/logger (1.x)
-```
+Composer installs the package together with its single runtime dependency,
+`psr/log` `^3.0`.
 
 The package registers under the namespace `InitPHP\Logger\`, mapped to `src/`
 via PSR-4 autoloading. You do not need to require any file manually — letting

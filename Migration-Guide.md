@@ -3,9 +3,21 @@
 This page lists every breaking change between releases and the exact steps
 to update.
 
-## From 1.0.x → current (1.1.0)
+## From 2.0.x → 3.0.0
 
-The 1.1.0 release modernises the package to PHP 8.0+ and PSR-3 v3, fixes a
+| Before | After |
+| --- | --- |
+| PHP 8.0+ required | **PHP 8.2+ required** (`^8.2`) |
+
+PHP 8.0 and 8.1 are no longer supported; CI covers PHP 8.2, 8.3, 8.4 and 8.5.
+The public API is unchanged — only the PHP version constraint moved. If you
+are on PHP 8.0 or 8.1, stay on the 2.0.x releases or upgrade PHP first. The
+project's code style also moved to PER-CS, which affects contributors only,
+not users of the package.
+
+## From 1.0.x → 2.0.0
+
+The 2.0.0 release modernises the package to PHP 8.0+ and PSR-3 v3, fixes a
 batch of long-standing bugs, and tightens type safety. Most legitimate
 usages continue to work unchanged.
 
@@ -31,7 +43,7 @@ resolve conflicting `psr/log` constraints with a clear error message.
 // 1.0.x — silently no-op
 $logger->banana();
 
-// 1.1.0 — fatal error
+// 2.0.0 — fatal error
 $logger->banana();
 // → Error: Call to undefined method InitPHP\Logger\Logger::banana()
 ```
@@ -45,7 +57,7 @@ unaffected.
 // 1.0.x — silently produced PHP warnings + likely failed at write time
 new FileLogger([]);
 
-// 1.1.0 — throws at construction
+// 2.0.0 — throws at construction
 new FileLogger([]);
 // → InvalidArgumentException: FileLogger requires a non-empty string "path" option.
 ```
@@ -58,7 +70,7 @@ If you previously relied on lazy validation, update your call sites.
 // 1.0.x — accepted any string
 new PDOLogger(['pdo' => $pdo, 'table' => 'log records']);
 
-// 1.1.0 — throws
+// 2.0.0 — throws
 new PDOLogger(['pdo' => $pdo, 'table' => 'log records']);
 // → InvalidArgumentException: PDOLogger "table" option "log records" is not a valid SQL identifier; expected /^[A-Za-z_][A-Za-z0-9_]*$/.
 ```
@@ -76,7 +88,7 @@ have three options:
 
 The newline used to be at the **start** of each line; it is now at the **end**.
 
-| Before (1.0.x) | After (1.1.0) |
+| Before (1.0.x) | After (2.0.0) |
 | --- | --- |
 | `<empty first line>\n2026-... [INFO] hello` | `2026-... [INFO] hello\n` |
 
@@ -96,12 +108,18 @@ external PDO reference and is removed. If you relied on this for any reason
 // 1.0.x — InvalidArgumentException could be either SPL or PSR variant
 try { $logger->log('verbose', 'x'); } catch (\InvalidArgumentException $e) {}
 
-// 1.1.0 — always the PSR variant
+// 2.0.0 — always the PSR variant
 try { $logger->log('verbose', 'x'); } catch (\Psr\Log\InvalidArgumentException $e) {}
 ```
 
 The PSR class extends SPL `InvalidArgumentException`, so existing
 `catch (\InvalidArgumentException $e)` blocks still catch it.
+
+#### 7. `Logger` is now `final`
+
+Sub-classing `Logger` was never documented, but it is no longer possible. If
+you need to customise fan-out behaviour, compose with `LoggerInterface`
+instead — see [Multi-Logger](Multi-Logger).
 
 ### What you do NOT need to change
 
@@ -118,9 +136,10 @@ generic `log()` method work the same way.
 
 ### Diff-friendly upgrade checklist
 
-- [ ] `composer.json` — bump PHP requirement to `>=8.0` if needed.
+- [ ] `composer.json` — bump the PHP requirement if needed (`>=8.0` for 2.0.0; `^8.2` for 3.0.0).
 - [ ] Resolve any transitive `psr/log` v1 conflicts (`composer why psr/log`).
 - [ ] Remove any code that called undocumented dynamic methods on `Logger`.
+- [ ] Replace any `extends Logger` with composition (`Logger` is `final`).
 - [ ] Audit `new FileLogger([...])` and `new PDOLogger([...])` call sites
       for missing/invalid options.
 - [ ] Audit any tooling that parses log files for the old leading-newline
@@ -141,6 +160,5 @@ updates land only on the current major.
 
 ## Future versions
 
-Breaking changes will be batched into a future 2.0.x release and announced
-on the package's [GitHub Releases](https://github.com/InitPHP/Logger/releases)
+Breaking changes are announced on the package's [GitHub Releases](https://github.com/InitPHP/Logger/releases)
 page with a dedicated migration section in this wiki.

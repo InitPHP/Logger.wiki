@@ -1,7 +1,7 @@
 # InitPHP Logger — Wiki
 
 Welcome to the official documentation for **`initphp/logger`** — a small,
-focused, PSR-3 v3 compliant logger for PHP 8.0+.
+focused, PSR-3 v3 compliant logger for PHP 8.2+.
 
 The package ships three classes:
 
@@ -85,7 +85,7 @@ $logger->info('Service booted in {ms}ms', ['ms' => 42]);
 ## Package metadata
 
 - **License**: MIT
-- **Minimum PHP**: 8.0
+- **Minimum PHP**: 8.2
 - **PSR-3 contract**: `psr/log` `^3.0`
 - **Packagist**: [`initphp/logger`](https://packagist.org/packages/initphp/logger)
 - **Source**: [github.com/InitPHP/Logger](https://github.com/InitPHP/Logger)

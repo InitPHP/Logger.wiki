@@ -159,7 +159,7 @@ $logger->info('post-midnight');
 This is path-token expansion behaviour; see
 [FileLogger › Path tokens](File-Logger#path-tokens). For accurate daily
 rotation in long-running processes, see
-[Recipes › Daily rotation › Long-lived processes](Recipes#long-lived-processes-workers-daemons).
+[Recipes › Daily rotation › Long-lived processes](Recipes#long-lived-processes--workers-daemons).
 
 ## "Memory keeps growing in long-running workers"
 

@@ -164,7 +164,7 @@ final class PaymentService
 
 Production code can be wired with `InitPHP\Logger\Logger`, tests with
 `Psr\Log\NullLogger`, an integration test with an `ArrayLogger`-style helper
-([Custom Handlers](Custom-Handlers#in-memory-arraylogger-perfect-for-tests)) — none of
+([Custom Handlers](Custom-Handlers#in-memory-arraylogger--perfect-for-tests)) — none of
 the consumer code changes.
 
 ## Related
